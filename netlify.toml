@@ -1,5 +1,5 @@
 [build]
-  command = "npm run build:netlify"
+  command = "npm install --include=dev && npm run build:netlify"
   publish = "client/dist"
   functions = "netlify/functions"
 
