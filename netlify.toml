@@ -1,0 +1,23 @@
+[build]
+  command = "npm run build:netlify"
+  publish = "client/dist"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  node_bundler = "esbuild"
+
+# All API calls go to the single Express function.
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api/:splat"
+  status = 200
+  force = true
+
+# React Router pages (chat, admin, 404) all use index.html.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.env
+.env.local
+*.log
+coverage/
+playwright-report/
+test-results/
+server/data/db.json
+server/data/*.tmp
+.DS_Store
+server/data/e2e-db.json
+.netlify/
+netlify/functions/api.js

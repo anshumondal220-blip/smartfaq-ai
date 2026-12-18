@@ -1,0 +1,27 @@
+{
+  "name": "smartfaq-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SmartFAQ AI - an AI-powered FAQ chatbot with a local NLP engine and Google Gemini grounding.",
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n API,WEB -c magenta,cyan \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w client && npm run build -w server",
+    "start": "npm run start -w server",
+    "test": "npm run test -w server",
+    "typecheck": "npm run typecheck -w client && npm run typecheck -w server",
+    "build:netlify": "npm run build -w client && node scripts/build-function.mjs",
+    "test:e2e": "npm run build && playwright test",
+    "preview": "npm run build && npm run start",
+    "test:unit": "npm run test -w server"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "concurrently": "^10.1.0",
+    "esbuild": "^0.28.2",
+    "netlify-cli": "^27.31.0"
+  }
+}
